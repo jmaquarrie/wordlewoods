@@ -1,6 +1,6 @@
 # Wordle Woods
 
-A story-led phonics web app for phone and tablet. This release includes the complete *Robin’s bear hunt* episode, replayable I spy, Hoot’s oral and movement games, alien decoding, a word tree, a sticker studio and a PIN-protected grown-ups dashboard. Additional episodes can be imported, reviewed and published as JSON.
+A story-led phonics web app for phone and tablet. This release includes the complete *Robin’s bear hunt* episode, replayable I spy, Owly’s oral and movement games, alien decoding, a word tree, a sticker studio and a PIN-protected grown-ups dashboard. Additional episodes can be imported, reviewed and published as JSON.
 
 ## Install on a Proxmox LXC
 
@@ -23,7 +23,7 @@ The installer downloads and verifies PocketBase 0.36.0, starts the service on po
 3. Open the HTTPS URL. On iPad, use Safari’s **Add to Home Screen**. On Android, choose **Install app** in Chrome. HTTPS also enables microphone access and offline caching.
 4. Press and hold the padlock for one second. Set a PIN and store the recovery code. In **Sounds**, record or upload pure letter sounds, then approve them. Add your own whole words and story lines if you want a familiar voice. A clip can be trimmed before saving and approval.
 
-The app includes offline narration for the supplied scenes and common prompts, generated locally in advance. Other narration uses a local English browser voice where available. Pure phonics sounds always come from approved recordings. If a sound is missing in an oral activity, the grown-up can say it. Browser and device data are stored locally and synced when the home server is reachable. Open the app once over HTTPS before going offline. Grown-up controls require the server.
+The included story speaks in two fixed British English voices. The narrator reads the story and Owly gives hints and plays the sound games. Both sets of clips are generated in advance and served by your own app. To use human voices, open **Grown-ups → Sounds → Narrator lines** or **Owly lines**, record or upload a take, then approve it. For an imported episode, record its lines here to give it narration. Pure phonics sounds always come from approved recordings. If a sound is missing in an oral activity, the grown-up can say it. Browser and device data are stored locally and synced when the home server is reachable. Open the app once over HTTPS before going offline. Grown-up controls require the server.
 
 ### Parent features
 
@@ -44,4 +44,6 @@ Run `npm run dev` in another terminal for Vite hot reload. The production build 
 
 ## Credits
 
-Fredoka and Andika are self-hosted under the SIL Open Font License. The supplied episode, I spy rounds and reference designs informed the app. The optional bundled speech uses Piper’s British English Alba (medium) voice. The voice model credits the University of Edinburgh dataset linked in its model card and lists its dataset licence as Creative Commons Attribution 4.0. See `deploy/licenses/` for the font licences and voice model card.
+Fredoka and Andika are self-hosted under the SIL Open Font License. The supplied episode, I spy rounds and reference designs informed the app. The bundled narration was generated offline with the Apache-2.0 Kokoro v1.0 model using Emma for the narrator and George for Owly. See `deploy/licenses/` for the fonts and model card.
+
+To regenerate spoken lines locally, install `kokoro-onnx` and FFmpeg, download the Kokoro v1.0 ONNX model and its voices bundle, then run `python3 deploy/render-voices.py --model /path/model.onnx --voices /path/voices.bin` after `npm ci`. Generated audio is bundled by `npm run build`.

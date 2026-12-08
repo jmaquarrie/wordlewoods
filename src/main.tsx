@@ -7,7 +7,7 @@ import './styles.css'
 import { loadContent } from './content'
 import { Game } from './game'
 import { GrownUps } from './parent'
-import { AlienVisit, Hoot, NoteToBear, Oral, SoundActions, WordTree } from './practice'
+import { AlienVisit, Owly, NoteToBear, Oral, SoundActions, WordTree } from './practice'
 import { useHome } from './store'
 import { Studio } from './studio'
 import { go, ScreenHeader } from './ui'
@@ -38,7 +38,7 @@ function App() {
   if (page === 'map') return <World home={home} episodes={episodes} count={count} mastered={learning.mastered.length}/>
   if (page === 'studio') return <Studio events={home.events}/>
   if (page === 'grown-ups') return <GrownUps episode={content.episode}/>
-  if (page === 'hoot') return <Hoot/>
+  if (page === 'hoot') return <Owly/>
   if (page === 'oral') return <Oral round={Number(parameter)} clips={home.clips} count={count}/>
   if (page === 'actions') return <SoundActions clips={home.clips}/>
   if (page === 'aliens') return <AlienVisit clips={home.clips} count={count}/>

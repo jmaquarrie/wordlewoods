@@ -1,17 +1,18 @@
+import { PictureArt } from './artwork'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowRight, Check, Eraser, House, Send, Sprout } from 'lucide-react'
-import { phoneme, utter } from './audio'
+import { owly, owlySample, phoneme, wholeWord } from './audio'
 import { emoji, shuffle } from './content'
 import { oralRounds, soundActions } from './learning'
 import { record, type Settings } from './store'
 import { go, Hear, ScreenHeader, Stickers } from './ui'
 
-export function Hoot() {
-  useEffect(() => { void utter('Shall we listen to some sounds, move together, or meet an alien?') },[])
+export function Owly() {
+  useEffect(() => { void owly(owlySample) },[])
   return <main className="wrap inner">
-    <ScreenHeader title="Play with Hoot" onBack={() => go()}><Hear onClick={() => void utter('Shall we listen to some sounds, move together, or meet an alien?')}/></ScreenHeader>
+    <ScreenHeader title="Play with Owly" onBack={() => go()}><Hear onClick={() => void owly(owlySample)}/></ScreenHeader>
     <section className="place-hero">
-      <img src="/art/hoot.webp" alt=""/><div><h2>Play with sounds</h2><p>Listen, move and help Hoot work things out.</p></div>
+      <img src="/art/hoot.webp" alt=""/><div><h2>Play with sounds</h2><p>Listen, move and help Owly work things out.</p></div>
     </section>
     <div className="practice-grid">
       {oralRounds.map((round,at) => <button className="activity" key={round.kind} onClick={() => go('oral/'+at)}>
@@ -40,8 +41,8 @@ export function PictureQuiz({title,label,answer,choices,instruction,sounds=[],sk
   const active = useRef(true)
   const missing = sounds.some(sound => !clips[sound])
   async function prompt() {
-    await utter(instruction)
-    if (missing) await utter('Ask your grown-up to say the sounds.')
+    await owly(instruction)
+    if (missing) await owly('Ask your grown-up to say the sounds.')
     else for (const sound of sounds) await phoneme(sound)
   }
   useEffect(() => { active.current = true; void prompt(); return () => { active.current = false } },[])
@@ -58,12 +59,12 @@ export function PictureQuiz({title,label,answer,choices,instruction,sounds=[],sk
         setCorrect(true)
         const picture = alien ? '👽' : emoji[answer] || '🌟'
         record({kind:'sticker',word:answer,emoji:picture,episode:episodeId})
-        await utter(review ? 'You remembered the word!' : alien ? 'You worked out the alien’s name!' : 'You listened carefully!')
+        await owly(review ? 'You remembered the word!' : alien ? 'You worked out the alien’s name!' : 'You listened carefully!')
       } else {
         errors.current++
         setError(option)
-        if (alien) await utter('Listen to the whole name once more.')
-        else await utter(review ? 'Look at the word and try the sounds again.' : 'Let’s listen once more.')
+        if (alien) await owly('Listen to the whole name once more.')
+        else await owly(review ? 'Look at the word and try the sounds again.' : 'Let’s listen once more.')
         if (active.current && !review) await prompt()
         if (active.current) setError('')
       }
@@ -78,7 +79,7 @@ export function PictureQuiz({title,label,answer,choices,instruction,sounds=[],sk
       <Stickers count={count} onClick={() => go('studio')}/>
     </ScreenHeader>
     <section className="panel practice-stage">
-      <div className="practice-character">{alien ? '🛸' : <img src="/art/hoot.webp" alt="Hoot"/>}</div>
+      <div className="practice-character">{alien ? '🛸' : <img src="/art/hoot.webp" alt="Owly"/>}</div>
       <h2>{label}</h2>
       <p>{instruction}</p>
       {review && <div className="review-word" aria-label="Word to read">{answer}</div>}
@@ -89,11 +90,11 @@ export function PictureQuiz({title,label,answer,choices,instruction,sounds=[],sk
           <p>Listen to each visitor’s name and pick who matches the word.</p>
           <div className="tiles choices">{options.map((option,at) => <button key={option} className={`tile choice alien-${at} ${alienChoice === option ? 'selected' : ''} ${error === option ? 'wobble' : ''}`}
             aria-label={`Hear alien ${at+1}`} disabled={busy} onClick={() => {
-              setAlienChoice(option);void utter(`My name is ${option}.`)
+              setAlienChoice(option);void wholeWord(option,`My name is ${option}.`)
             }}>{['👽','👾','🤖'][at]}</button>)}</div>
           {alienChoice && <button className="primary" disabled={busy} onClick={() => void choose(alienChoice)}>Choose this alien <ArrowRight/></button>}
         </div> : <div className="tiles choices">{options.map(option => <button key={option} className={`tile choice ${error === option ? 'wobble' : ''}`}
-          aria-label={option} disabled={busy} onClick={() => void choose(option)}>{emoji[option] || '🌟'}</button>)}</div>}
+          aria-label={option} disabled={busy} onClick={() => void choose(option)}><PictureArt name={option} emoji={emoji[option] || '🌟'}/></button>)}</div>}
     </section>
   </main>
 }
@@ -101,8 +102,8 @@ export function PictureQuiz({title,label,answer,choices,instruction,sounds=[],sk
 export function Oral({round,clips,count}: {round:number;clips:Record<string,string>;count:number}) {
   const item = oralRounds[round]
   const skill = ['Oral blending','Rhyme','First sound','Oral blending'][round]
-  if (!item) return <Hoot/>
-  return <PictureQuiz key={round} title={item.kind} label={item.kind === 'Teach Hoot' ? 'You teach Hoot!' : 'Listen with Hoot'}
+  if (!item) return <Owly/>
+  return <PictureQuiz key={round} title={item.kind} label={item.kind === 'Teach Owly' ? 'You teach Owly!' : 'Listen with Owly'}
     answer={item.answer} choices={[...item.choices]} instruction={item.instruction} sounds={item.sounds} skill={skill} episodeId="hoot"
     clips={clips} count={count} onDone={() => go('hoot')} onExit={() => go('hoot')}/>
 }
@@ -111,7 +112,7 @@ export function AlienVisit({clips,count}: {clips:Record<string,string>;count:num
   const word = at === 0 ? 'zop' : 'tib'
   if (at === 2) return <main className="wrap inner"><ScreenHeader title="Alien visitors" onBack={() => go('hoot')}/>
     <section className="ending"><span>🛸</span><h2>The visitors are heading home</h2><p>You sounded out their names.</p>
-      <button className="primary" onClick={() => go('hoot')}><House/> Back to Hoot</button></section></main>
+      <button className="primary" onClick={() => go('hoot')}><House/> Back to Owly</button></section></main>
   return <PictureQuiz key={at} title="Alien visitors" label="Who landed in the woods?"
     answer={word} choices={at === 0 ? ['zop','zot','pop'] : ['tib','tip','bib']}
     instruction="Read the alien’s name, then listen to each visitor." skill="Alien decoding" episodeId="alien-visit"
@@ -124,7 +125,7 @@ export function SoundActions({clips}: {clips:Record<string,string>}) {
   async function copy() {
     if (moving) return
     setMoving(true)
-    await utter(item.cue)
+    await owly(item.cue)
     await phoneme(item.sound)
     window.setTimeout(() => setMoving(false),1200)
   }
@@ -135,7 +136,7 @@ export function SoundActions({clips}: {clips:Record<string,string>}) {
       <div className="button-row centre"><button className="primary" disabled={moving} onClick={() => void copy()}>Copy the action</button></div>
       <div className="tiles action-tabs">{soundActions.map((action,at) => <button className="icon-btn" key={action.sound}
         aria-pressed={at === selected} aria-label={action.title} disabled={moving} onClick={() => {
-          setSelected(at);void utter(action.cue)
+          setSelected(at);void owly(action.cue)
         }}>{action.emoji}</button>)}</div>
     </section>
   </main>
@@ -146,7 +147,7 @@ export function WordTree({words,settings}: {words:string[];settings:Settings}) {
       <div className="tree-icon">{words.length ? '🌳' : '🌱'}</div>
       <h2>Words I can read</h2>
       <p>{words.length ? `Look what’s growing, ${settings.childName}!` : 'A new leaf grows when you remember a word over several days.'}</p>
-      <div className="tiles">{words.map(word => <button className="word-leaf" key={word} onClick={() => void utter(`You can read ${word}!`)}>{emoji[word] || <Sprout/>} {word}</button>)}</div>
+      <div className="tiles">{words.map(word => <button className="word-leaf" key={word} onClick={() => void wholeWord(word,`That’s ${word}!`)}>{emoji[word] || <Sprout/>} {word}</button>)}</div>
       <button className="secondary" onClick={() => go()}>Back to the woods</button>
     </section>
   </main>
@@ -188,7 +189,7 @@ export function NoteToBear() {
         <div className="button-row centre">
           <button className="secondary" disabled={!strokes.length} onClick={() => setStrokes([])}><Eraser/> Clear</button>
           <button className="primary" disabled={!strokes.length} onClick={() => {
-            record({kind:'note',strokes});setSent(true);void utter('Bear will love reading your note.')
+            record({kind:'note',strokes});setSent(true);void owly('Bear will love reading your note.')
           }}><Send/> Send to bear</button>
         </div>
       </>}

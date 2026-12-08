@@ -68,7 +68,7 @@ try {
   }
   await heading('My bedtime story').waitFor()
   assert.equal(await button('She read them').count(),0)
-  const pages = story.storybook.replace('The bear had an [egg] and a [bun].','The bear had an [egg]. He had a [bun], too.').match(/[^.!?]+[.!?]+|[^.!?]+$/g)
+  const pages = story.storybook.match(/[^.!?]+[.!?]+|[^.!?]+$/g)
   for (const [index,line] of pages.entries()) {
     for (const found of line.matchAll(/\[([a-z]+)\]/gi)) await button(found[1]).click()
     if (index !== pages.length-1) await button('Next page').click()

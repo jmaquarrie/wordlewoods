@@ -1,5 +1,6 @@
+import { PictureArt } from './artwork'
 import { ArrowRight, Check, ChevronRight, LockKeyhole, Play, Star, Volume2 } from 'lucide-react'
-import { utter } from './audio'
+import { owly } from './audio'
 import { forChild, places, type Episode } from './content'
 import type { Event, Settings } from './store'
 import { Brand, go, Hear, HeroName, ParentLock, ScreenHeader, Stickers } from './ui'
@@ -29,7 +30,7 @@ export function World({home, episodes, count, mastered}: {home:Home; episodes:Ep
     <header className="topbar"><div className="top-inner">
       <Brand/>
       <div className="toolbar">
-        <button className="icon-btn hoot" onClick={() => go('hoot')}><img src="/art/hoot.webp" alt=""/><b>Hoot</b></button>
+        <button className="icon-btn hoot" aria-label="Play with Owly" onClick={() => go('hoot')}><img src="/art/hoot.webp" alt=""/><b>Owly</b></button>
         <Stickers count={count} onClick={() => go('studio')}/>
         <ParentLock/>
       </div>
@@ -37,7 +38,7 @@ export function World({home, episodes, count, mastered}: {home:Home; episodes:Ep
     <main className="world wrap">
       <div className="world-heading">
         <div><h1>Explore the woods</h1><p>Pick a place to start your adventure, {child}.</p></div>
-        <Hear onClick={() => void utter(`Pick a place to start your adventure, ${child}.`)} label="Hear the map instructions"/>
+        <Hear onClick={() => void owly('Pick a place to start your adventure.')} label="Hear the map instructions"/>
       </div>
       <section className="world-map" aria-label="Woodland map">
         <div className="map-nodes">
@@ -48,15 +49,15 @@ export function World({home, episodes, count, mastered}: {home:Home; episodes:Ep
             return <div key={place.id} className={`map-node ${place.tint} ${next ? 'next-place' : ''}`}>
               <button className="landmark" title={open ? title : episodes.some(episode => episode.place === place.id) ? `Learn ${place.unlock} to open` : 'Story coming soon'} aria-label={open ? `Open ${title}` : `${title}, locked`} onClick={() => {
                 const message = episodes.some(episode => episode.place === place.id) && place.unlock
-                  ? `Learn the ${place.unlock} sound to open this story.` : 'This story is coming soon.'
-                void utter(open ? title + '.' : `${title}. ${message}`)
+                  ? `Learn the ${place.unlock} sound to open this story.` : 'Coming soon.'
+                void owly(open ? title + '.' : `${title}. ${message}`, title + '.')
                 if (open) go('place/' + place.id)
               }}>
                 <img src={`/art/${({ 'bears-cave':'bear', 'trolls-bridge':'bridge', 'dragons-hill':'dragon', 'foxes-den':'fox', 'monkeys-tree':'monkey' })[place.id]}.webp`} alt="" draggable="false"/>
                 {!open && <span className="node-lock"><LockKeyhole size={15}/></span>}
                 {next && <span className="node-play"><Play size={17} fill="currentColor"/></span>}
               </button>
-              <button className="place-title" onClick={() => void utter(open ? title + '.' : `${title}. ${episodes.some(e => e.place === place.id) ? `Learn ${place.unlock} to open.` : 'Coming soon.'}`)}>
+              <button className="place-title" onClick={() => void owly(open ? title + '.' : `${title}. ${episodes.some(e => e.place === place.id) ? `Learn ${place.unlock} to open.` : 'Coming soon.'}`, title + '.')}>
                 <span><HeroName title={title} word={place.key}/></span><Volume2 size={15} aria-hidden="true"/>
               </button>
             </div>
@@ -86,11 +87,11 @@ export function Place({place, home, episodes, count}: {place:typeof places[numbe
   const ids = new Set(episodes.map(episode => episode.id))
   const stickers = home.events.filter(event => event.kind === 'sticker' && ids.has(event.episode))
   return <main className="wrap inner">
-    <ScreenHeader onBack={() => go()} title={title}><Hear onClick={() => void utter(title + '.')}/><Stickers count={count} onClick={() => go('studio')}/></ScreenHeader>
+    <ScreenHeader onBack={() => go()} title={title}><Hear onClick={() => void owly(title + '.')}/><Stickers count={count} onClick={() => go('studio')}/></ScreenHeader>
     <section className="place-hero">
       {place.id === 'bears-cave' ? <img src="/art/bear.webp" alt="" /> : <span aria-hidden="true">{place.emoji}</span>}
       <div><h2>Come on in, {home.settings.childName}!</h2><p>There’s a story waiting for you.</p>
-        <Hear label="Hear the welcome" onClick={() => void utter(`Come on in, ${home.settings.childName}! There’s a story waiting for you.`)}/></div>
+        <Hear label="Hear the welcome" onClick={() => void owly('Come on in. There’s a story waiting for you.')}/></div>
     </section>
     <div className="section-heading"><h2>Story trail</h2><span>{complete} of {episodes.length} complete</span></div>
     <div className="story-trail">{episodes.length ? episodes.map((episode,index) => {
@@ -99,12 +100,12 @@ export function Place({place, home, episodes, count}: {place:typeof places[numbe
       return <div className="story-card" key={episode.id}>
         <span className="story-number" aria-hidden="true">{done ? <Check/> : locked ? <LockKeyhole/> : place.emoji}</span>
         <span><small>STORY {index+1}</small><strong><HeroName title={forChild(episode.title,home.settings.childName)} word={episode.keyWord}/></strong></span>
-        <Hear onClick={() => void utter(forChild(episode.title,home.settings.childName) + '.')}/>
+        <Hear onClick={() => void owly(episode.id === 'bears-cave-01' ? 'The bear hunt.' : forChild(episode.title,home.settings.childName) + '.', 'Here’s a story to try.')}/>
         {!locked && <button className="primary" onClick={() => go('play/' + episode.id)}><Play size={19} fill="currentColor"/>{done ? 'Play again' : checkpoint(home.events,episode.id) ? 'Continue' : 'Play'}</button>}
       </div>
     }) : <p>More stories are on the way.</p>}</div>
     <section className="shelf"><h2><Star size={23}/> Story stickers</h2>
-      <div>{stickers.length ? stickers.map(sticker => sticker.kind === 'sticker' && <button className="icon-btn" key={sticker.id} aria-label={sticker.word} onClick={() => void utter(`You found a ${sticker.word}!`)}>{sticker.emoji}</button>) : <p>Find your first sticker in a story.</p>}</div>
+      <div>{stickers.length ? stickers.map(sticker => sticker.kind === 'sticker' && <button className="icon-btn" key={sticker.id} aria-label={sticker.word} onClick={() => void owly(`That’s ${sticker.word}!`, 'That’s a sticker from your adventure.')}><PictureArt name={sticker.word} emoji={sticker.emoji}/></button>) : <p>Find your first sticker in a story.</p>}</div>
     </section>
   </main>
 }

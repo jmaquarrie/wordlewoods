@@ -9,17 +9,14 @@ export const quests = questContent.quests
 export const dailyQuest = (date = new Date()) => quests[(date.getDay()+6)%7]
 export function bookPages(episode:Episode,name:string) {
   const text = forChild(episode.storybook,name)
-  const book = episode.id === 'bears-cave-01'
-    ? text.replace('The bear had an [egg] and a [bun].','The bear had an [egg]. He had a [bun], too.')
-    : text
-  return book.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(page => page.trim()).filter(Boolean) ?? [book]
+  return text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(page => page.trim()).filter(Boolean) ?? [text]
 }
 export const bedtimePrompts = [
-  'Who did Robin meet in the grass?',
-  'Why was it dark in the cave?',
+  'Who did you meet on the way to the picnic?',
+  'How did you see inside the cave?',
   'Tell me about this picture.',
-  'Have you ever been somewhere dark, and what did you do?',
-  'The bear gave her a big…',
+  'What would you pack for a picnic in the woods?',
+  'What did the bear do before you went home?',
 ]
 export const coachingPhrases = [
   ['You kept trying!', 'Clever girl!'],
@@ -51,15 +48,15 @@ export function reviewQueue(attempts:Attempt[], now = Date.now()) {
 }
 
 export const oralRounds = [
-  {kind:'Robot talk', instruction:'Listen to Hoot’s robot sounds, then tap the matching picture.', sounds:['d','o','g'], answer:'dog', choices:['dog','cat','pig']},
+  {kind:'Robot talk', instruction:'I’ll say the sounds one at a time. Listen, then tap the picture.', sounds:['d','o','g'], answer:'dog', choices:['dog','cat','pig']},
   {kind:'Rhyme time', instruction:'What rhymes with cat?', sounds:[], answer:'hat', choices:['bun','hat','sun']},
   {kind:'First sound I spy', instruction:'I spy something beginning with this sound.', sounds:['b'], answer:'bear', choices:['dog','bear','hen']},
-  {kind:'Teach Hoot', instruction:'Hoot thinks these sounds say cat. Show him the picture they really say.', sounds:['p','i','g'], answer:'pig', choices:['pig','cat','cup']},
+  {kind:'Teach Owly', instruction:'I think these sounds say cat. Can you show me which picture they really match?', sounds:['p','i','g'], answer:'pig', choices:['pig','cat','cup']},
 ] as const
 
 export const soundActions = [
   { sound:'s', emoji:'🐍', title:'Slinky snake', cue:'Curve your arm like a snake and make its hissing sound with me.' },
   { sound:'b', emoji:'🐻', title:'Stomping bear', cue:'Stomp like a bear and make one short sound with each step.' },
-  { sound:'m', emoji:'😋', title:'Hungry Hoot', cue:'Rub your tummy like Hoot and hum with your lips closed.' },
+  { sound:'m', emoji:'😋', title:'Hungry Owly', cue:'Rub your tummy like Owly and hum with your lips closed.' },
   { sound:'t', emoji:'🐦', title:'Tapping bird', cue:'Tap your fingers like a little bird and make one short sound each time.' },
 ]

@@ -1,6 +1,7 @@
+import { PictureArt } from './artwork'
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { ArrowRight, Check, ChevronRight, House, Play, RotateCcw, Send, Sparkles, Undo2 } from 'lucide-react'
-import { phoneme, utter } from './audio'
+import { hasPhoneme, owly, phoneme, utter, wholeWord } from './audio'
 import { emoji, forChild, sayable, shuffle, type Episode, type Item, type Scene } from './content'
 import { record, type Event, type Settings } from './store'
 import { bedtimePrompts, bookPages, dayKey } from './learning'
@@ -87,8 +88,9 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
   const feedback = useRef<number>(undefined)
   const narration = forChild(scene.narration,name)
   const after = forChild(scene.after,name)
+  const blendPrompt = units.every(hasPhoneme) ? 'Tap the stones to hear the sounds.' : 'Tap each stone. A grown-up can help with the sounds.'
   const instruction = phase === 'guided' ? 'Tap the shining word.'
-    : phase === 'blend' ? 'Tap the stones to hear the sounds.'
+    : phase === 'blend' ? blendPrompt
     : phase === 'choices' ? 'Which picture matches the sounds?'
     : phase === 'seek' && task.t === 'seek' ? `Find the ${task.find}!`
     : phase === 'spell' && (task.t === 'seek' || task.t === 'spell')
@@ -102,7 +104,9 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
     active.current = true
     void (async () => {
       await utter(sayable(narration))
-      if (active.current && clue.current === instruction) await utter(instruction)
+      if (!active.current || clue.current !== instruction) return
+      if (scene.dialogue) await owly(forChild(scene.dialogue,name))
+      if (active.current && clue.current === instruction) await owly(instruction, 'Try the next thing that lights up.')
     })()
     return () => { active.current = false; window.clearTimeout(feedback.current) }
   // The parent remounts a scene when its index changes.
@@ -113,7 +117,7 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
       if (lock.current || !active.current) return
       activity.current = Date.now()
       hints.current++
-      void utter(clue.current)
+      void owly(clue.current, 'Try the next thing that lights up.')
     }
     helper(repeat)
     const interval = window.setInterval(() => {
@@ -157,17 +161,17 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
   function tapGuided(word:string, at:number, button:HTMLElement) {
     if (phase !== 'guided' || at !== guide) return
     void action(async () => {
-      await utter(`The word is ${word}.`)
+      await wholeWord(word,`That word is ${word}.`)
       if (!active.current) return
       award(word,button)
       const next = nextGuided(at,words.length)
       setGuide(next)
       if (next === null) {
         setPhase(task.t)
-        if (task.t === 'seek') await utter(`Find the ${task.find}!`)
-        else if (task.t === 'spell') await utter(`Spell ${task.w}.`)
-        else if (task.t === 'go') await utter(task.label)
-        else await utter('Tap the stones to hear the sounds.')
+        if (task.t === 'seek') await owly(`Find the ${task.find}!`, 'Take a good look at the picture.')
+        else if (task.t === 'spell') await owly(`Spell ${task.w}.`, 'Tap the letter tiles to spell the word.')
+        else if (task.t === 'go') await owly(task.label, 'Tap the button to go on.')
+        else await owly(blendPrompt)
       }
     })
   }
@@ -180,7 +184,7 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
       if (at+1 === units.length) {
         setPhase('choices')
         start.current = Date.now()
-        await utter('Which picture matches the sounds?')
+        await owly('Which picture matches the sounds?')
       }
     })
   }
@@ -193,7 +197,7 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
       if (correct) { await win(button); return }
       errors.current++
       wobbleItem(word)
-      await utter(`That’s a ${word}. Listen to the sounds again.`)
+      await owly('Good try. Listen to the sounds once more.')
       for (const segment of units) {
         if (!active.current) return
         await phoneme(segment)
@@ -208,7 +212,7 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
       if (!correct) {
         errors.current++
         wobbleItem(item.name!)
-        await utter(`That’s a ${item.name}! Find the ${task.find}.`)
+        await owly('Keep looking. Try another part of the picture.')
         return
       }
       setFound(item)
@@ -216,7 +220,7 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
       errors.current = 0
       hints.current = 0
       start.current = Date.now()
-      await utter(forChild(task.q,name) + ' Spell the answer.')
+      await owly(forChild(task.q,name) + ' Spell the answer.', 'Tap the letter tiles to spell the word.')
     })
   }
   function tapTile(segment:string, source:HTMLElement) {
@@ -232,7 +236,7 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
       if (correct) { await win(source); return }
       errors.current++
       wobbleItem('slots')
-      await utter('Let’s listen and try it together.')
+      await owly('Let’s listen and try it together.')
       for (const sound of units) {
         if (!active.current) return
         await phoneme(sound)
@@ -251,25 +255,30 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
     <div className="progress-dots" aria-label={`Scene ${index+1} of ${total}`}>
       {Array.from({length:total},(_,at) => <i key={at} className={at < index ? 'past' : at === index ? 'current' : ''}/>)}
     </div>
-    <div className={`scene-art ${won ? 'scene-won' : ''}`} style={{backgroundColor:won ? scene.winBackground ?? scene.background : scene.background}}>
+    <div className={`scene-art ${scene.setting ? `setting-${scene.setting}` : ''} ${scene.dimBefore && !won ? 'scene-unlit' : ''} ${won ? 'scene-won' : ''}`} style={{backgroundColor:won ? scene.winBackground ?? scene.background : scene.background}}>
+      {scene.title && <h2 className="scene-title">{scene.title}</h2>}
       {variation && <div className="scene-variation">{variation}</div>}
       <div className="scene-objects"  style={found && !won ? {transform:'scale(1.45)',transformOrigin:`${found.x}% ${found.y}%`} : undefined}>
         {visible.map((item,at) => {
-          const style = { left:item.x+'%',top:item.y+'%',fontSize:`clamp(22px,${item.size / 12}vw,${item.size}px)` }
+          const style = { left:item.x+'%',top:item.y+'%',fontSize:`clamp(28px,${item.size / 8}vw,${item.size}px)` }
           return phase === 'seek' && item.name
             ? <button key={at} style={style} className={`scene-object seek-object ${wobble === item.name ? 'wobble' : ''}`}
-              aria-label={item.name} disabled={busy} onClick={() => tapPicture(item)}>{item.emoji}</button>
-            : <span key={at} style={style} className={`scene-object ${won && task.t === 'seek' && task.w === item.name ? 'wobble' : ''}`}>{item.emoji}</span>
+              aria-label={item.name} disabled={busy} onClick={() => tapPicture(item)}><PictureArt name={item.art ?? item.name} emoji={item.emoji}/></button>
+            : <span key={at} style={style} className={`scene-object ${won && task.t === 'seek' && task.w === item.name ? 'wobble' : ''}`}><PictureArt name={item.art ?? item.name} emoji={item.emoji}/></span>
         })}
       </div>
     </div>
     <div className="scene-note">
-      <span className="small-hoot" aria-hidden="true">🦉</span>
+      <span className="small-hoot" aria-hidden="true"><PictureArt name="hoot"/></span>
       <div className="scene-copy">
-        {won && after ? after : <GuidedLine text={narration} index={guide} busy={busy} onWord={tapGuided}/>}
+        {won && after ? after : <><GuidedLine text={narration} index={guide} busy={busy} onWord={tapGuided}/>
+          {scene.dialogue && <span className="owly-line">Owly says “{forChild(scene.dialogue,name)}”</span>}</>}
         {!won && <small aria-live="polite">{instruction}</small>}
       </div>
-      <Hear onClick={() => { hints.current++; activity.current = Date.now(); if (!busy) void utter(clue.current) }}/>
+      <Hear onClick={() => { hints.current++; activity.current = Date.now(); if (busy) return
+        if (won) void utter(after)
+        else if (scene.dialogue && phase === initialPhase(scene)) void owly(forChild(scene.dialogue,name))
+        else void owly(clue.current, 'Try the next thing that lights up.') }}/>
     </div>
     {phase === 'blend' && <div className="tiles stones" aria-label="Sound stones">
       {units.map((segment,at) => <button className={`tile ${at === stone ? 'pulse' : ''} ${at < stone ? 'played' : ''}`}
@@ -278,7 +287,7 @@ function ScenePlay({scene, index, total, episodeId, name, advance, helper, spy, 
     {phase === 'choices' && <div className="tiles choices" aria-label="Picture choices">
       {choices.map(word => <button className={`tile choice ${wobble === word ? 'wobble' : ''}`} key={word}
         aria-label={word} disabled={busy} onClick={event => tapChoice(word,event)}>
-        {emoji[word] || scene.items.find(item => item.name === word)?.emoji || word}
+        <PictureArt name={word} emoji={emoji[word] || scene.items.find(item => item.name === word)?.emoji || word}/>
       </button>)}
     </div>}
     {phase === 'spell' && <div className="spelling">
@@ -319,16 +328,16 @@ function Bedtime({episode,name,together,finish}: {episode:Episode;name:string;to
   const lock = useRef(false)
   const lastPage = page === pages.length - 1
   useEffect(() => {
-    void utter(page === 0 ? 'It’s time for your bedtime story. Read the shining words aloud.' : 'Shall we read the next page?')
+    void utter(page === 0 ? 'Here’s the story of your walk. Can you read the highlighted words?' : sayable(line))
   },[page])
   function next() {
     if (lock.current) return
     setIndex([...pages[page+1].matchAll(marks)].length ? 0 : null)
     setPage(page+1)
   }
-  const icons = [['🌾','🐛','🐶'],['🌙','🪔','🦇'],['🐻','🥚','🥯'],['🐻','🤗','✨'],['🌉','✨','🌙']]
+  const icons = [['🐛','🐶'],['🏮','🦇'],['🐻','🎩'],['🥚','🥯'],['🌉','🤗']]
   return <section className="bedtime">
-    <div className="bedtime-art" aria-hidden="true">{icons[page % icons.length].map(icon => <span key={icon}>{icon}</span>)}</div>
+    <div className="bedtime-art" aria-hidden="true">{icons[page % icons.length].slice(0,3).map(icon => <span key={icon}><PictureArt emoji={icon}/></span>)}</div>
     <h2>My bedtime story</h2>
     <p><GuidedLine text={line} index={index} busy={busy} onWord={(_,at) => {
       if (lock.current || index !== at) return
@@ -340,7 +349,7 @@ function Bedtime({episode,name,together,finish}: {episode:Episode;name:string;to
         if (nextIndex === null && lastPage) void utter(afterQuestion)
       })
     }}/></p>
-    <div className="button-row centre bedside-controls"><Hear label="Hear the story page" onClick={() => void utter(line.replace(marks,'…'))}/>
+    <div className="button-row centre bedside-controls"><Hear label="Hear the story page" onClick={() => void utter(sayable(line))}/>
       <small>Page {page+1} of {pages.length}</small>
       {index === null && !lastPage && <button className="primary pulse" onClick={next}>Next page <ArrowRight/></button>}
     </div>
@@ -384,7 +393,7 @@ function StoryChoice({moment, choose, next}: {moment:StoryMoment;choose:(label:s
   const [picked,setPicked] = useState<string>()
   const [ready,setReady] = useState(false)
   const locked = useRef(false)
-  useEffect(() => { void utter(moment.title) },[moment])
+  useEffect(() => { void owly(moment.title) },[moment])
   return <section className="panel practice-stage"><div className="practice-character"><img src={moment.id === 'gift' ? '/art/bear.webp' : '/art/hoot.webp'} alt=""/></div>
     <h2>{moment.title}</h2>
     {picked ? <><p>{moment.options.find(option => option.label === picked)?.reply}</p>
@@ -396,11 +405,11 @@ function StoryChoice({moment, choose, next}: {moment:StoryMoment;choose:(label:s
           locked.current = true
           setPicked(option.label);choose(option.label)
           void (async () => {
-            await utter(option.reply)
-            if (moment.id === 'gift') await utter('The bear has a surprise for your studio. Try the twilight background!')
+            await owly(option.reply)
+            if (moment.id === 'gift') await owly('The bear has a surprise for your studio. Try the twilight background!')
             setReady(true)
           })()
-        }}><span>{option.emoji}</span>{moment.id === 'dog' && <small>{option.label}</small>}</button>)}</div>}
+        }}><PictureArt emoji={option.emoji}/>{moment.id === 'dog' && <small>{option.label}</small>}</button>)}</div>}
   </section>
 }
 
@@ -421,7 +430,7 @@ export function Game({episode,rounds,settings,count,initialStep,events=[],due=[]
   const [reviewAt,setReviewAt] = useState(0)
   const [questLine] = useState(() => !initialStep && events.some(event => event.kind === 'quest' && event.day === dayKey())
     && !events.some(event => event.kind === 'story-choice' && event.prompt === 'quest' && event.value === dayKey())
-    ? 'Hoot heard you practised your sounds at home today!' : '')
+    ? 'Owly heard you practised your sounds at home today!' : '')
   const [note] = useState(() => {
     const latest = events.findLast(event => event.kind === 'note')
     return !initialStep && latest && !events.some(event => event.kind === 'story-choice' && event.prompt === 'note-reply' && event.value === latest.id)
@@ -434,7 +443,12 @@ export function Game({episode,rounds,settings,count,initialStep,events=[],due=[]
     settings.relative && `We can tell ${settings.relative} about our adventure.`,
     settings.food && `Shall we pack some ${settings.food} for the walk?`,
   ].filter(Boolean).join(' ')
-  useEffect(() => { if (welcome && reviewAt >= reviewWords.length) void utter(welcomeLine) },[welcome,reviewAt])
+  useEffect(() => {
+    if (!welcome || reviewAt < reviewWords.length) return
+    if (questLine) void owly(questLine)
+    if (note) void owly('Bear says thank you for the note you made!')
+    if (settings.pet || settings.relative || settings.food) void owly('All ready? Let’s go and find the bear.')
+  },[welcome,reviewAt])
   const pendingChoice = useRef(false)
   const timer = useRef(Date.now())
   const helper = useRef(() => {})
@@ -492,7 +506,7 @@ export function Game({episode,rounds,settings,count,initialStep,events=[],due=[]
   }
   return <main className="wrap inner game">
     <ScreenHeader title={title} onBack={() => go(episode ? 'place/' + episode.place : 'map')}>
-      <button className="icon-btn small-hoot" aria-label="Ask Hoot for a hint" onClick={() => helper.current()}>🦉</button>
+      <button className="icon-btn small-hoot" aria-label="Ask Owly for a hint" onClick={() => helper.current()}><PictureArt name="hoot"/></button>
       <Stickers count={count} onClick={() => go('studio')}/>
     </ScreenHeader>
     {welcome ? <section className="panel practice-stage"><div className="practice-character"><img src="/art/hoot.webp" alt=""/></div>

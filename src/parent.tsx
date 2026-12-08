@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { AudioLines, BookOpen, Check, Download, Footprints, LockKeyhole, Mic, Plus, Printer, Settings as SettingsIcon, Square, Sprout, Upload } from 'lucide-react'
-import { narrationKey } from './audio'
+import { narrationKey, owlyLines, sampleVoice } from './audio'
 import { episodeSchema, forChild, phonics, sayable, type Episode } from './content'
 import { bookPages, coachingPhrases, dailyQuest, dayKey, reviewQueue } from './learning'
 import { mastery, skills, type Attempt } from './mastery'
@@ -223,7 +223,7 @@ function Progress({data}: {data:ParentData}) {
           const list = attempts.filter(a => a.item === word)
           return <tr key={word}><td>{word}</td><td>{[...new Set(list.map(a => a.skill))].join(', ')}</td>
             <td>{list.slice(-10).map(a => a.correct ? a.firstTry ? '✓' : '·' : '×').join(' ')}</td></tr>
-        })}</tbody></table></div> : <p>Play a story or practise with Hoot to start a word history.</p>}
+        })}</tbody></table></div> : <p>Play a story or practise with Owly to start a word history.</p>}
     </section>
   </div>
 }
@@ -241,11 +241,14 @@ function Sounds({data,episode,change,pending}:{
   const recorder = useRef<MediaRecorder>(null)
   const chosen = useRef(selected)
   const mounted = useRef(true)
-  const [mode,setMode] = useState<'sounds'|'words'|'lines'>('sounds')
+  const [mode,setMode] = useState<'sounds'|'words'|'lines'|'owly'>('sounds')
   const lines = useMemo(() => [...new Set([episode,...data.episodes.map(item => item.episode)]
     .flatMap(story => story.scenes.flatMap(scene => [scene.narration,scene.after]))
     .filter(Boolean).map(text => sayable(forChild(text,data.settings.childName))))], [episode,data.episodes,data.settings.childName])
-  const selectedLine = lines.find(text => narrationKey(text) === selected)
+  const dialogue = useMemo(owlyLines,[])
+  const speechLines = mode === 'owly' ? dialogue : lines
+  const role = mode === 'owly' ? 'owly' : 'narrator'
+  const selectedLine = speechLines.find(text => narrationKey(text,role) === selected)
   const targets = useMemo(() => [...new Set([
     ...episode.scenes.flatMap(scene => scene.task.t === 'go' ? [] : [scene.task.w]),
     'cap','cup','bed','pen','dog','cat','pig','bear','hat','zop','tib',
@@ -301,21 +304,26 @@ function Sounds({data,episode,change,pending}:{
   }
   const configured = data.clips.filter(clip => clip.approved && !clip.key.includes(':')).length
   return <div className="dashboard-columns sounds-dash">
-    <section className="panel"><h2>Phonics sounds</h2><p>{configured} approved recordings. Letter sounds play from your recordings.</p>
+    <section className="panel"><h2>Voices</h2><p>The narrator tells the story. Owly gives hints and plays the sound games.</p>
+      <div className="button-row voice-samples">
+        <button className="secondary" onClick={() => void sampleVoice('narrator')}>▶ Hear the narrator</button>
+        <button className="secondary" onClick={() => void sampleVoice('owly')}>▶ Hear Owly</button>
+      </div><h2>Phonics sounds</h2><p>{configured} approved recordings. Letter sounds play from your recordings.</p>
       <div className="button-row">
         <button className="secondary" disabled={recording} aria-pressed={mode === 'sounds'} onClick={() => {setMode('sounds');choose('s')}}>Sounds</button>
         <button className="secondary" disabled={recording} aria-pressed={mode === 'words'} onClick={() => {setMode('words');choose('word:sun')}}>Whole words</button>
-        <button className="secondary" disabled={recording} aria-pressed={mode === 'lines'} onClick={() => {setMode('lines');choose(narrationKey(lines[0]))}}>Story lines</button>
+        <button className="secondary" disabled={recording} aria-pressed={mode === 'lines'} onClick={() => {setMode('lines');choose(narrationKey(lines[0]))}}>Narrator lines</button>
+        <button className="secondary" disabled={recording || !dialogue.length} aria-pressed={mode === 'owly'} onClick={() => {setMode('owly');choose(narrationKey(dialogue[0],'owly'))}}>Owly lines</button>
       </div>
-      {mode === 'lines' ? <div className="story-line-list">{lines.map(text => <button key={text} className="secondary"
-        disabled={recording} aria-pressed={selected === narrationKey(text)}
-        onClick={() => choose(narrationKey(text))}>{text}</button>)}</div>
+      {(mode === 'lines' || mode === 'owly') ? <div className="story-line-list">{speechLines.map(text => <button key={text} className="secondary"
+        disabled={recording} aria-pressed={selected === narrationKey(text,role)}
+        onClick={() => choose(narrationKey(text,role))}>{text}</button>)}</div>
         : <div className="heatmap sound-list">{(mode === 'words' ? targets.map(word => 'word:'+word) : phonics).map(key =>
         <button key={key} className={`level ${selected === key ? 'chosen' : ''} ${data.clips.some(clip => clip.key === key && clip.approved) ? 'secure' : ''}`}
           disabled={recording} onClick={() => choose(key)}>{key.replace('word:','')}</button>)}</div>}
     </section>
-    <section className="panel"><h2>{mode === 'lines' ? 'Record this line' : `Record “${selected.replace('word:','')}”`}</h2>
-      <p>{mode === 'lines' ? selectedLine : mode === 'words' ? 'Say the whole word slowly and naturally.' : 'Say the pure sound once, without adding an “uh” at the end.'}</p>
+    <section className="panel"><h2>{(mode === 'lines' || mode === 'owly') ? 'Record this line' : `Record “${selected.replace('word:','')}”`}</h2>
+      <p>{(mode === 'lines' || mode === 'owly') ? selectedLine : mode === 'words' ? 'Say the whole word slowly and naturally.' : 'Say the pure sound once, without adding an “uh” at the end.'}</p>
       {current && <div className="clip-preview"><span>{current.approved ? 'Approved' : 'Awaiting approval'}</span><audio controls src={current.url}/></div>}
       <div className="button-row">
         <button className="secondary" disabled={pending} onClick={() => recording ? recorder.current?.stop() : void start()}>

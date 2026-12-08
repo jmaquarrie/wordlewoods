@@ -3,7 +3,7 @@ import { z } from 'zod'
 const word = z.string().regex(/^[a-z]+$/).max(24)
 const colour = z.string().regex(/^#[0-9a-f]{6}$/i)
 const item = z.object({
-  emoji: z.string().min(1).max(30), name: z.string().min(1).max(60).optional(),
+  art: z.string().regex(/^[a-z][a-z-]{0,35}$/).optional(), emoji: z.string().min(1).max(30), name: z.string().min(1).max(60).optional(),
   x: z.number().min(0).max(100), y: z.number().min(0).max(100), size: z.number().min(0).max(220),
 })
 const spelling = { w: word, tl: z.string().regex(/^[a-z]+$/).max(24), units: z.array(word).optional(), tiles: z.array(word).max(12).optional() }
@@ -22,6 +22,8 @@ const task = z.discriminatedUnion('t', [
   }
 })
 const scene = z.object({
+  dimBefore: z.boolean().optional(), title: z.string().min(1).max(70).optional(), dialogue: z.string().min(1).max(220).optional(),
+  setting: z.enum(['bedroom','meadow','cave','entrance','river']).optional(),
   background: colour, winBackground: colour.optional(),
   items: z.array(item).min(1).max(24), winItems: z.array(item).max(24).optional(),
   narration: z.string().min(1).max(500), after: z.string().max(500), task,

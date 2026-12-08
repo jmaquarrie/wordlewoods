@@ -1,6 +1,7 @@
+import { PictureArt } from './artwork'
 import { useRef, useState, type PointerEvent } from 'react'
 import { Check, Image, Minus, Plus, RotateCcw, Save, Trash2 } from 'lucide-react'
-import { utter } from './audio'
+import { owly, wholeWord } from './audio'
 import { record, type Event, type Placed } from './store'
 import { go, ScreenHeader } from './ui'
 
@@ -12,7 +13,7 @@ const clamp = (value:number,min:number,max:number) => Math.max(min,Math.min(max,
 export function Picture({items,twilight}: {items:Placed[];twilight?:boolean}) {
   return <div className={`picture-board ${twilight ? 'twilight' : ''}`}>{items.map((item,at) => <span className="picture-sticker" key={at} style={{
     left:item.x+'%',top:item.y+'%',fontSize:`clamp(24px,${item.size / 5}cqw,${item.size}px)`,
-  }}>{item.emoji}</span>)}</div>
+  }}><PictureArt name={item.word} emoji={item.emoji}/></span>)}</div>
 }
 export function Studio({events}: {events:Event[]}) {
   const won = events.filter(event => event.kind === 'sticker')
@@ -43,7 +44,7 @@ export function Studio({events}: {events:Event[]}) {
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) element.animate(
       [{rotate:'0deg'},{rotate:'-12deg'},{rotate:'9deg'},{rotate:'0deg'}],{duration:320},
     )
-    void utter(`That’s ${item.word}!`)
+    void wholeWord(item.word,`That’s ${item.word}!`)
   }
   function resize(by:number) {
     setItems(items => items.map((item,index) => index === selected ? {...item,size:clamp(item.size+by,36,160)} : item))
@@ -86,7 +87,7 @@ export function Studio({events}: {events:Event[]}) {
                 }))
                 setSaved(false)
               }
-            }}>{item.emoji}</button>)}
+            }}><PictureArt name={item.word} emoji={item.emoji}/></button>)}
           {!items.length && <div className="studio-empty">Tap a sticker to start your picture</div>}
         </div>
         <div className="studio-tools">
@@ -99,7 +100,7 @@ export function Studio({events}: {events:Event[]}) {
           }}><Trash2/></button>
           <button className="icon-btn" aria-label="Start again" disabled={!items.length} onClick={() => setRemoveAll(true)}><RotateCcw/></button>
           <button className="primary save-picture" disabled={!items.length || saved} onClick={() => {
-            record({kind:'picture',items,twilight}); setSaved(true); void utter('Picture saved!')
+            record({kind:'picture',items,twilight}); setSaved(true); void owly('Picture saved!')
           }}>{saved ? <Check/> : <Save/>}{saved ? 'Saved' : 'Save picture'}</button>
         </div>
         {removeAll && <div className="button-row"><p>Start a new picture?</p>
@@ -112,8 +113,8 @@ export function Studio({events}: {events:Event[]}) {
           disabled={items.length >= 40} onClick={() => {
             setItems([...items,{emoji:sticker.emoji,word:sticker.word,size:72,
               x:35+(items.length*13)%30,y:36+(items.length*11)%30}])
-            select(items.length); setSaved(false); void utter(`That’s ${sticker.word}!`)
-          }}>{sticker.emoji}</button>)}</div>
+            select(items.length); setSaved(false); void wholeWord(sticker.word,`That’s ${sticker.word}!`)
+          }}><PictureArt name={sticker.word} emoji={sticker.emoji}/></button>)}</div>
       </aside>
     </div>
   </main>

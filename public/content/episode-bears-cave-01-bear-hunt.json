@@ -10,45 +10,21 @@
       "winBackground": "#9AD0F5",
       "items": [
         {
-          "emoji": "🌙",
-          "x": 80,
-          "y": 22,
-          "size": 54
-        },
-        {
-          "emoji": "🛏️",
-          "x": 32,
-          "y": 72,
-          "size": 100
-        },
-        {
           "emoji": "👧",
-          "x": 32,
-          "y": 48,
-          "size": 64
+          "x": 49,
+          "y": 73,
+          "size": 140,
+          "art": "child"
+        },
+        {
+          "emoji": "🦉",
+          "x": 74,
+          "y": 43,
+          "size": 88,
+          "art": "hoot"
         }
       ],
-      "winItems": [
-        {
-          "emoji": "☀️",
-          "x": 80,
-          "y": 24,
-          "size": 70
-        },
-        {
-          "emoji": "🛏️",
-          "x": 32,
-          "y": 72,
-          "size": 100
-        },
-        {
-          "emoji": "👧",
-          "x": 55,
-          "y": 52,
-          "size": 72
-        }
-      ],
-      "narration": "Robin woke up. Is the sun up yet? Tap the stones!",
+      "narration": "Tap, tap! An owl called Owly was at your window. He had come to tell you about a picnic.",
       "task": {
         "t": "blend",
         "w": "sun",
@@ -58,81 +34,46 @@
           "cup"
         ]
       },
-      "after": "The sun is up! It is a good day for a bear hunt!"
+      "after": "The sun rose over the trees. You pulled on your boots. Time to find the bear!",
+      "title": "A knock at the window",
+      "setting": "bedroom",
+      "winItems": [
+        {
+          "emoji": "👧",
+          "x": 48,
+          "y": 73,
+          "size": 140,
+          "art": "child"
+        },
+        {
+          "emoji": "🦉",
+          "x": 74,
+          "y": 49,
+          "size": 80,
+          "art": "hoot"
+        },
+        {
+          "emoji": "☀️",
+          "x": 72,
+          "y": 26,
+          "size": 86,
+          "name": "sun"
+        }
+      ],
+      "dialogue": "The bear’s waiting for us. Shall we set off when the sun comes up?"
     },
     {
       "background": "#A8DA85",
       "items": [
         {
-          "emoji": "🌾",
-          "x": 12,
-          "y": 62,
-          "size": 80
-        },
-        {
-          "emoji": "🌾",
-          "x": 36,
-          "y": 68,
-          "size": 90
-        },
-        {
-          "emoji": "🌾",
-          "x": 64,
-          "y": 62,
-          "size": 80
-        },
-        {
-          "emoji": "🌾",
-          "x": 88,
-          "y": 68,
-          "size": 80
-        },
-        {
           "emoji": "👧",
-          "x": 50,
-          "y": 50,
-          "size": 64
+          "x": 38,
+          "y": 68,
+          "size": 140,
+          "art": "child"
         }
       ],
-      "winItems": [
-        {
-          "emoji": "🌾",
-          "x": 12,
-          "y": 62,
-          "size": 80
-        },
-        {
-          "emoji": "🌾",
-          "x": 36,
-          "y": 68,
-          "size": 90
-        },
-        {
-          "emoji": "🌾",
-          "x": 64,
-          "y": 62,
-          "size": 80
-        },
-        {
-          "emoji": "🌾",
-          "x": 88,
-          "y": 68,
-          "size": 80
-        },
-        {
-          "emoji": "👧",
-          "x": 50,
-          "y": 50,
-          "size": 64
-        },
-        {
-          "emoji": "🐛",
-          "x": 74,
-          "y": 40,
-          "size": 54
-        }
-      ],
-      "narration": "Swishy swashy! Long, long grass. What is hiding in the grass?",
+      "narration": "The path vanished in the long grass. Something tiny wiggled between your boots.",
       "task": {
         "t": "blend",
         "w": "bug",
@@ -142,92 +83,80 @@
           "hen"
         ]
       },
-      "after": "A little bug! Hello, bug! On we go."
+      "after": "A little bug! You stepped around it and spotted a path between the trees.",
+      "title": "A rustle in the grass",
+      "setting": "meadow",
+      "winItems": [
+        {
+          "emoji": "👧",
+          "x": 38,
+          "y": 68,
+          "size": 140,
+          "art": "child"
+        },
+        {
+          "emoji": "🐛",
+          "x": 62,
+          "y": 80,
+          "size": 98,
+          "name": "bug"
+        }
+      ]
     },
     {
       "background": "#A8DA85",
       "items": [
         {
-          "emoji": "🌳",
-          "x": 14,
-          "y": 55,
-          "size": 110
-        },
-        {
           "emoji": "👧",
-          "x": 46,
-          "y": 58,
-          "size": 64
-        },
-        {
-          "emoji": "❓",
-          "x": 80,
-          "y": 60,
-          "size": 60
-        }
-      ],
-      "winItems": [
-        {
-          "emoji": "🌳",
-          "x": 14,
-          "y": 55,
-          "size": 110
-        },
-        {
-          "emoji": "👧",
-          "x": 46,
-          "y": 58,
-          "size": 64
+          "x": 29,
+          "y": 70,
+          "size": 140,
+          "art": "child"
         },
         {
           "emoji": "🐶",
-          "x": 74,
-          "y": 64,
-          "size": 64
+          "x": 68,
+          "y": 72,
+          "size": 98,
+          "name": "dog"
         }
       ],
-      "narration": "Woof! Woof! Who is that? Spell it to say hello!",
+      "narration": "A tail wagged behind a tuft of grass. Out came a little dog, carrying a stick as big as he was.",
       "task": {
         "t": "spell",
         "w": "dog",
         "tl": "dogpat"
       },
-      "after": "A dog! He wags his tail. He wants to come too!"
+      "after": "The dog dropped his stick at your feet. It looked as if he wanted to come along.",
+      "title": "A friend for the walk",
+      "setting": "meadow"
     },
     {
       "background": "#7C8A6A",
       "items": [
         {
-          "emoji": "⛰️",
-          "x": 55,
-          "y": 52,
-          "size": 190
-        },
-        {
-          "emoji": "🕳️",
-          "x": 55,
-          "y": 74,
-          "size": 80
-        },
-        {
           "emoji": "👧",
-          "x": 16,
-          "y": 72,
-          "size": 54
+          "x": 22,
+          "y": 71,
+          "size": 140,
+          "art": "child"
         },
         {
           "emoji": "🐶",
-          "x": 30,
-          "y": 76,
-          "size": 42
+          "x": 40,
+          "y": 77,
+          "size": 98,
+          "name": "dog"
         }
       ],
-      "narration": "A big, dark cave! Can Robin go [in]?",
+      "narration": "At the end of the path stood a cave. You could smell warm bread from inside. Would you go [in]?",
       "task": {
         "t": "go",
-        "label": "Tiptoe in…"
+        "label": "Tiptoe inside"
       },
-      "after": "Tiptoe, tiptoe. In we go!"
+      "after": "You tiptoed through the entrance. The dog padded in behind you.",
+      "title": "At the cave mouth",
+      "setting": "entrance"
     },
     {
       "background": "#15132A",
@@ -235,112 +164,63 @@
       "items": [
         {
           "emoji": "👧",
-          "x": 32,
+          "x": 27,
           "y": 66,
-          "size": 58
+          "size": 140,
+          "art": "child"
         },
         {
           "emoji": "🐶",
-          "x": 50,
-          "y": 72,
-          "size": 44
+          "x": 45,
+          "y": 78,
+          "size": 98,
+          "name": "dog"
         },
-        {
-          "emoji": "🔦",
-          "x": 72,
-          "y": 40,
-          "size": 0
-        }
-      ],
-      "winItems": [
         {
           "emoji": "🏮",
           "x": 72,
-          "y": 30,
-          "size": 64
-        },
-        {
-          "emoji": "👧",
-          "x": 32,
-          "y": 66,
-          "size": 58
-        },
-        {
-          "emoji": "🐶",
-          "x": 50,
-          "y": 72,
-          "size": 44
+          "y": 69,
+          "size": 80,
+          "name": "lamp"
         }
       ],
-      "narration": "It is so dark! Robin needs a lamp. Spell lit to light it!",
+      "narration": "Inside, it was too dark to see. You felt a lantern by the wall.",
       "task": {
         "t": "spell",
         "w": "lit",
         "tl": "litpan"
       },
-      "after": "The lamp is lit! Now Robin can see."
+      "after": "The lantern lit up. Golden light spilled across the cave.",
+      "title": "A light in the dark",
+      "setting": "cave",
+      "dimBefore": true
     },
     {
       "background": "#F4C766",
       "items": [
         {
-          "emoji": "🏮",
-          "x": 86,
-          "y": 20,
-          "size": 44
-        },
-        {
           "emoji": "👧",
-          "x": 22,
-          "y": 68,
-          "size": 56
+          "x": 24,
+          "y": 72,
+          "size": 140,
+          "art": "child"
         },
         {
           "emoji": "🐶",
-          "x": 38,
-          "y": 72,
-          "size": 42
+          "x": 41,
+          "y": 79,
+          "size": 98,
+          "name": "dog"
         },
-        {
-          "emoji": "🪨",
-          "x": 70,
-          "y": 62,
-          "size": 120
-        }
-      ],
-      "winItems": [
         {
           "emoji": "🏮",
-          "x": 86,
-          "y": 20,
-          "size": 44
-        },
-        {
-          "emoji": "👧",
-          "x": 22,
-          "y": 68,
-          "size": 56
-        },
-        {
-          "emoji": "🐶",
-          "x": 38,
-          "y": 72,
-          "size": 42
-        },
-        {
-          "emoji": "🪨",
-          "x": 70,
-          "y": 62,
-          "size": 120
-        },
-        {
-          "emoji": "🦇",
-          "x": 60,
-          "y": 22,
-          "size": 56
+          "x": 83,
+          "y": 56,
+          "size": 80,
+          "name": "lamp"
         }
       ],
-      "narration": "Flap, flap, flap! Something is flying. What is it?",
+      "narration": "A shadow swept across the wall. You heard a soft flutter above your head.",
       "task": {
         "t": "blend",
         "w": "bat",
@@ -350,238 +230,264 @@
           "hat"
         ]
       },
-      "after": "A bat! It flaps out of the cave. Bye bye, bat!"
+      "after": "A bat! It swooped past the lantern and out into the morning.",
+      "title": "Wings overhead",
+      "setting": "cave",
+      "winItems": [
+        {
+          "emoji": "👧",
+          "x": 24,
+          "y": 72,
+          "size": 140,
+          "art": "child"
+        },
+        {
+          "emoji": "🐶",
+          "x": 41,
+          "y": 79,
+          "size": 98,
+          "name": "dog"
+        },
+        {
+          "emoji": "🏮",
+          "x": 83,
+          "y": 56,
+          "size": 80,
+          "name": "lamp"
+        },
+        {
+          "emoji": "🦇",
+          "x": 65,
+          "y": 27,
+          "size": 125,
+          "name": "bat"
+        }
+      ]
     },
     {
       "background": "#F4C766",
       "items": [
         {
           "emoji": "🏮",
-          "x": 88,
-          "y": 16,
-          "size": 40,
+          "x": 90,
+          "y": 19,
+          "size": 80,
           "name": "lamp"
         },
         {
           "emoji": "🪨",
-          "x": 14,
-          "y": 30,
-          "size": 70,
+          "x": 12,
+          "y": 27,
+          "size": 72,
           "name": "rock"
         },
         {
           "emoji": "🍄",
-          "x": 36,
-          "y": 80,
-          "size": 44,
+          "x": 15,
+          "y": 84,
+          "size": 52,
           "name": "mushroom"
         },
         {
           "emoji": "🦴",
-          "x": 60,
-          "y": 84,
-          "size": 40,
+          "x": 43,
+          "y": 43,
+          "size": 55,
           "name": "bone"
         },
         {
           "emoji": "🕷️",
-          "x": 82,
-          "y": 40,
-          "size": 36,
+          "x": 43,
+          "y": 16,
+          "size": 45,
           "name": "spider"
         },
         {
           "emoji": "🐻",
-          "x": 66,
-          "y": 56,
-          "size": 96,
-          "name": "bear"
-        },
-        {
-          "emoji": "🎩",
-          "x": 66,
-          "y": 26,
-          "size": 46,
-          "name": "hat"
+          "x": 69,
+          "y": 62,
+          "size": 163,
+          "name": "bear",
+          "art": "bear-cub"
         },
         {
           "emoji": "👧",
           "x": 20,
-          "y": 70,
-          "size": 52,
-          "name": "Robin"
+          "y": 67,
+          "size": 140,
+          "art": "child"
         },
         {
           "emoji": "🐶",
-          "x": 36,
-          "y": 72,
-          "size": 40,
+          "x": 43,
+          "y": 83,
+          "size": 98,
           "name": "dog"
         }
       ],
-      "narration": "The cave is full of things! Somebody is hiding in here…",
+      "narration": "A soft voice said, “Over here!” You lifted the lantern to see who was there.",
       "task": {
         "t": "seek",
         "find": "bear",
-        "q": "It is a bear! A happy bear! What is he wearing on his head?",
+        "q": "You found the bear. What is he wearing?",
         "w": "hat",
         "tl": "hatsip"
       },
-      "after": "A hat! What a smart bear!"
+      "after": "The bear took off his hat and gave you a bow. “I saved you a spot at the picnic.”",
+      "title": "The bear with the funny hat",
+      "setting": "cave"
     },
     {
       "background": "#F4C766",
       "items": [
         {
-          "emoji": "🐻",
-          "x": 70,
-          "y": 56,
-          "size": 130
-        },
-        {
           "emoji": "👧",
-          "x": 22,
-          "y": 68,
-          "size": 56
+          "x": 24,
+          "y": 72,
+          "size": 140,
+          "art": "child"
         },
         {
           "emoji": "🐶",
-          "x": 38,
-          "y": 72,
-          "size": 42
-        }
-      ],
-      "winItems": [
+          "x": 41,
+          "y": 79,
+          "size": 98,
+          "name": "dog"
+        },
         {
           "emoji": "🐻",
-          "x": 70,
-          "y": 56,
-          "size": 130
-        },
-        {
-          "emoji": "👧",
-          "x": 22,
-          "y": 68,
-          "size": 56
-        },
-        {
-          "emoji": "🐶",
-          "x": 38,
-          "y": 72,
-          "size": 42
+          "x": 67,
+          "y": 62,
+          "size": 163,
+          "name": "bear",
+          "art": "bear-cub"
         },
         {
           "emoji": "🥚",
-          "x": 48,
-          "y": 40,
-          "size": 48
+          "x": 52,
+          "y": 76,
+          "size": 65,
+          "name": "egg"
         }
       ],
-      "narration": "The bear is [not] [sad]. He is happy! He wants to share his breakfast. Spell egg!",
+      "narration": "“I’m [not] [sad] any more,” said the bear. “I thought I’d have breakfast all by myself.” He held out a little eggcup.",
       "task": {
         "t": "spell",
         "w": "egg",
         "tl": "egtap"
       },
-      "after": "An egg! Yum yum!"
+      "after": "You took the egg and sat down beside the bear. There was room for the dog, too.",
+      "title": "A place at the picnic",
+      "setting": "cave"
     },
     {
       "background": "#F4C766",
       "items": [
         {
-          "emoji": "🐻",
-          "x": 70,
-          "y": 56,
-          "size": 130
-        },
-        {
           "emoji": "👧",
-          "x": 22,
-          "y": 68,
-          "size": 56
+          "x": 24,
+          "y": 72,
+          "size": 140,
+          "art": "child"
         },
         {
           "emoji": "🐶",
-          "x": 38,
-          "y": 72,
-          "size": 42
+          "x": 41,
+          "y": 79,
+          "size": 98,
+          "name": "dog"
         },
-        {
-          "emoji": "🥚",
-          "x": 48,
-          "y": 40,
-          "size": 48
-        }
-      ],
-      "winItems": [
         {
           "emoji": "🐻",
-          "x": 70,
-          "y": 56,
-          "size": 130
-        },
-        {
-          "emoji": "👧",
-          "x": 22,
-          "y": 68,
-          "size": 56
-        },
-        {
-          "emoji": "🐶",
-          "x": 38,
-          "y": 72,
-          "size": 42
+          "x": 67,
+          "y": 62,
+          "size": 163,
+          "name": "bear",
+          "art": "bear-cub"
         },
         {
           "emoji": "🥚",
-          "x": 44,
-          "y": 40,
-          "size": 48
-        },
-        {
-          "emoji": "🍞",
-          "x": 56,
-          "y": 40,
-          "size": 48
+          "x": 49,
+          "y": 79,
+          "size": 63,
+          "name": "egg"
         }
       ],
-      "narration": "And what goes with an egg? A bun! Spell bun!",
+      "narration": "The bear lifted a cloth off his basket. Under it was something warm and round.",
       "task": {
         "t": "spell",
         "w": "bun",
         "tl": "bunsit"
       },
-      "after": "Munch, munch! Thank you, bear!"
+      "after": "You broke the bun in half and shared it. The dog caught a falling crumb.",
+      "title": "Something warm to share",
+      "setting": "cave",
+      "winItems": [
+        {
+          "emoji": "👧",
+          "x": 24,
+          "y": 72,
+          "size": 140,
+          "art": "child"
+        },
+        {
+          "emoji": "🐶",
+          "x": 41,
+          "y": 79,
+          "size": 98,
+          "name": "dog"
+        },
+        {
+          "emoji": "🐻",
+          "x": 67,
+          "y": 62,
+          "size": 163,
+          "name": "bear",
+          "art": "bear-cub"
+        },
+        {
+          "emoji": "🥚",
+          "x": 46,
+          "y": 80,
+          "size": 58,
+          "name": "egg"
+        },
+        {
+          "emoji": "🥯",
+          "x": 57,
+          "y": 76,
+          "size": 72,
+          "name": "bun"
+        }
+      ]
     },
     {
       "background": "#A8DA85",
       "items": [
         {
-          "emoji": "🌉",
-          "x": 82,
-          "y": 54,
-          "size": 120
-        },
-        {
-          "emoji": "🐻",
-          "x": 50,
-          "y": 56,
-          "size": 96
-        },
-        {
           "emoji": "👧",
-          "x": 26,
-          "y": 66,
-          "size": 56
+          "x": 36,
+          "y": 72,
+          "size": 140,
+          "art": "child"
         },
         {
           "emoji": "🐶",
-          "x": 12,
-          "y": 72,
-          "size": 42
+          "x": 20,
+          "y": 79,
+          "size": 98,
+          "name": "dog"
+        },
+        {
+          "emoji": "🐻",
+          "x": 60,
+          "y": 66,
+          "size": 163,
+          "name": "bear",
+          "art": "bear-cub"
         }
       ],
-      "narration": "The bear walks Robin to the big bridge. He gives her a big…",
+      "narration": "After breakfast, the bear walked with you as far as the bridge. He opened his arms wide.",
       "task": {
         "t": "blend",
         "w": "hug",
@@ -591,44 +497,38 @@
           "bug"
         ]
       },
-      "after": "A big bear hug! Bye bye, bear!"
+      "after": "The bear gave you a big hug. “Come back soon,” he said.",
+      "title": "See you soon, bear",
+      "setting": "river"
     },
     {
       "background": "#7DB2E0",
       "items": [
         {
-          "emoji": "🌉",
-          "x": 50,
-          "y": 54,
-          "size": 190
-        },
-        {
-          "emoji": "👀",
-          "x": 50,
-          "y": 82,
-          "size": 44
-        },
-        {
           "emoji": "👧",
-          "x": 14,
-          "y": 70,
-          "size": 50
+          "x": 25,
+          "y": 72,
+          "size": 140,
+          "art": "child"
         },
         {
           "emoji": "🐶",
-          "x": 26,
-          "y": 74,
-          "size": 38
+          "x": 42,
+          "y": 80,
+          "size": 98,
+          "name": "dog"
         }
       ],
-      "narration": "But who is that, under the bridge? Find out next time…",
+      "narration": "On the way home, you heard a tap from under the bridge. Then another. The dog’s ears pricked up.",
       "task": {
         "t": "go",
-        "label": "The end"
+        "label": "Read the story again"
       },
-      "after": ""
+      "after": "",
+      "title": "A sound under the bridge",
+      "setting": "river"
     }
   ],
-  "storybook": "Robin met a [bug] and a [dog]. In the cave, she [lit] a lamp. The bear had an [egg] and a [bun]. He gave her a big [hug]!",
-  "cliffhanger": "Who is under the bridge? Leads into 'The troll under the bridge'."
+  "storybook": "You met a [bug] and a [dog] on the way to the picnic. You [lit] a lantern inside the cave. The bear wore a funny [hat]. You shared an [egg] and a [bun]. At the bridge, the bear gave you a big [hug].",
+  "cliffhanger": "Who was tapping under the bridge?"
 }

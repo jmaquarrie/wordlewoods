@@ -65,3 +65,25 @@ test('word review returns after one, three and seven days and resets after diffi
   assert.equal(reviewQueue([first,review(1),review(4)],start+11*DAY)[0].due,start+11*DAY)
   assert.equal(reviewQueue([first,review(1,false)],start+2*DAY)[0].due,start+2*DAY)
 })
+
+test('the story uses complete bundled narration and Owly has a separate voice', async () => {
+  const {bundledVoice, narratorSample, owlySample, narrationKey} = await import('../src/audio')
+  const {sayable} = await import('../src/content')
+  const episode = episodeSchema.parse(JSON.parse(await readFile('public/content/episode-bears-cave-01-bear-hunt.json','utf8')))
+  const narrator = bundledVoice('narrator',narratorSample)
+  const owl = bundledVoice('owly',owlySample)
+  assert.match(narrator ?? '',/^\/narration\/narrator-/)
+  assert.match(owl ?? '',/^\/narration\/owly-/)
+  assert.equal(bundledVoice('narrator',owlySample),undefined)
+  assert.equal(bundledVoice('owly',narratorSample),undefined)
+  assert.notEqual(narrationKey('Hello.'),narrationKey('Hello.','owly'))
+  const lines = episode.scenes.flatMap(scene => [
+    bundledVoice('narrator',sayable(scene.narration)),
+    ...(scene.after ? [bundledVoice('narrator',scene.after)] : []),
+    ...(scene.dialogue ? [bundledVoice('owly',scene.dialogue)] : []),
+  ])
+  assert.ok(lines.every(Boolean))
+  for (const url of [narrator,owl,...lines]) {
+    assert.ok((await readFile('public' + url)).length > 1024)
+  }
+})

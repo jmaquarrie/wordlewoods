@@ -380,3 +380,23 @@ th {font-family:var(--fredoka);font-size:1rem;font-weight:550;}
   .brand > span:last-child {text-align:left;}
   .toolbar .icon-btn {min-width:60px;}
 }
+.picture-art {display:block; width:1em; height:1em; object-fit:contain;}
+.scene-object .picture-art {width:1.17em;height:1.17em;}
+.scene-object.seek-object:has(.picture-art) {background:#fff4d728;}
+.scene-art[class*="setting-"] {background-size:cover;background-blend-mode:normal; background-position:50% 57%;}
+.scene-art.setting-bedroom {background-image:url('/art/story/bedroom.webp');}
+.scene-art.setting-meadow {background-image:url('/art/story/meadow.webp');}
+.scene-art.setting-cave {background-image:url('/art/story/cave.webp');}
+.scene-art.setting-entrance {background-image:url('/art/story/entrance.webp');background-position:69% center;}
+.scene-art.setting-river {background-image:url('/art/story/river.webp');background-position:65% center;}
+.scene-title {position:absolute;top:12px;left:12px;z-index:4;padding:7px 11px;border-radius:11px;
+  background:#fff9e9ef;font-size:clamp(.95rem,2vw,1.23rem);pointer-events:none;}
+.scene-variation {top:auto;bottom:10px;font-size:.85rem;}
+.small-hoot .picture-art {width:1.55em;height:1.55em;}
+.owly-line {display:block;font-size:.92em;}
+.bedtime-art .picture-art {height:1.23em;width:1.23em;}
+.tile.choice .picture-art {width:1.14em;height:1.08em;}
+.sticker-tray .picture-art {width:1.3em;height:1.3em;}
+.voice-samples {margin:10px 0 25px;}
+.scene-unlit::before {content:"";position:absolute;inset:0;z-index:3;background:#1d1a37a6;pointer-events:none;}
+.scene-object:not(button) {pointer-events:none;}

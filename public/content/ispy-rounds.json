@@ -55,7 +55,8 @@
         "w": "cap",
         "tl": "capnit"
       },
-      "after": "A cap! A cool dog!"
+      "after": "A cap! A cool dog!",
+      "setting": "meadow"
     },
     {
       "background": "#FFE3C7",
@@ -111,7 +112,8 @@
         "w": "cup",
         "tl": "cupsat"
       },
-      "after": "A cup of tea! Sip, sip!"
+      "after": "A cup of tea! Sip, sip!",
+      "setting": "meadow"
     },
     {
       "background": "#D9D2F5",
@@ -167,7 +169,8 @@
         "w": "bed",
         "tl": "bedpin"
       },
-      "after": "On the bed! Night night, bug!"
+      "after": "On the bed! Night night, bug!",
+      "setting": "bedroom"
     },
     {
       "background": "#CFE8FF",
@@ -223,7 +226,8 @@
         "w": "pen",
         "tl": "penmud"
       },
-      "after": "A pen! The fox draws a picture!"
+      "after": "A pen! The fox draws a picture!",
+      "setting": "meadow"
     }
   ]
 }

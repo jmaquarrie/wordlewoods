@@ -186,7 +186,7 @@ module.exports = {
   clip(e) {
     if (!parentSession(e,e.app)) return status(e,401,"Unlock Grown-ups again.")
     const key = e.request.pathValue("key")
-    if (!/^(?:(?:word:)?[a-z]{1,24}|line:[a-f0-9]{8})$/.test(key)) return status(e,400,"Invalid sound name.")
+    if (!/^(?:(?:word:)?[a-z]{1,24}|(?:line|owly):[a-f0-9]{8})$/.test(key)) return status(e,400,"Invalid sound name.")
     const current = lookup(e.app,"woods_clips","grapheme",key)
     const { action } = e.requestInfo().body
     if (action === "delete" && current) e.app.delete(current)
