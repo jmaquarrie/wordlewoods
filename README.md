@@ -29,7 +29,7 @@ The included story speaks in two fixed British English voices. The narrator read
 
 Turn on **Playing together** in Settings for optional story and bedtime cues. Grown-ups → Together has the before-play prompt, daily quest, printable troll note and mini-book. **We did it!** records a home-practice day. The dashboard shows first-try results on days with and without a quest. The optional example in `deploy/home-assistant.yaml` creates one daily notification from the public quest text. It reads no household progress.
 
-The bear hunt has picture-led questions, route and companion choices, and a surprise studio background. Due words return at the start of later sessions after 1, 3 and 7 days. The word tree grows from spaced mastery. Other map areas await approved stories. Once an area has a story, the preceding bear hunt and evidence for its introductory sound open it.
+In the bear hunt, tap the girl to move between scenes. Read the highlighted word at the cave, then drag the dog to the entrance or tap him to send him inside. After spelling “lit”, tap the lantern to light it. The story also has picture-led questions, route and companion choices, and a surprise studio background. Due words return at the start of later sessions after 1, 3 and 7 days. The word tree grows from spaced mastery. Other map areas await approved stories. Once an area has a story, the preceding bear hunt and evidence for its introductory sound open it.
 
 ### Development
 

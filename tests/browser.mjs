@@ -26,7 +26,11 @@ try {
   await page.getByRole('button',{name:/Robin's bear hunt/}).click()
   const interludes = new Map([[1,'Under the trees'],[2,'Pip'],[3,'A bat'],[6,'Happy'],[9,'A flower']])
   for (const [index,scene] of story.scenes.entries()) {
+    await heading(scene.title).waitFor()
     assert.equal(await button('Next').count(),0)
+    if (scene.task.t !== 'go' || scene.narration.includes('[')) {
+      assert.equal(await button(scene.interaction.label).count(),0)
+    }
     for (const match of scene.narration.matchAll(/\[([a-z]+)\]/gi)) {
       assert.equal(await page.getByLabel('Spelling tiles').count(),0)
       await button(match[1]).click()
@@ -59,8 +63,46 @@ try {
       }
       for (const letter of task.w) await tiles.getByRole('button',{name:letter,exact:true}).click()
     }
-    if (task.t === 'go') await button(task.label).click()
-    if (index !== story.scenes.length-1) await button('Next').click()
+    const interaction = scene.interaction
+    const actor = button(interaction.label)
+    if (interaction.kind === 'drag') {
+      await page.setViewportSize({width:390,height:844})
+      await actor.waitFor()
+      const dog = await actor.boundingBox()
+      const cave = await button(interaction.target).boundingBox()
+      assert.ok(dog && cave)
+      const x = dog.x + dog.width/2
+      const y = dog.y + dog.height/2
+      await page.mouse.move(x,y)
+      await page.mouse.down()
+      await page.mouse.move(x,y-65,{steps:6})
+      await page.mouse.up()
+      await heading(scene.title).waitFor()
+      assert.equal(await actor.isEnabled(),true)
+      await actor.click({trial:true})
+      const returned = await actor.boundingBox()
+      assert.ok(returned)
+      const startX = returned.x + returned.width/2
+      const startY = returned.y + returned.height/2
+      const touch = await context.newCDPSession(page)
+      const endX = cave.x + cave.width/2
+      const endY = cave.y + cave.height/2
+      await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:startX,y:startY}]})
+      await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:(startX+endX)/2,y:(startY+endY)/2}]})
+      await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:endX,y:endY}]})
+      await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+      await heading('What do you think is in the cave?').waitFor()
+      await touch.detach()
+      await page.setViewportSize({width:1440,height:930})
+    } else if (interaction.kind === 'tap') {
+      assert.equal(await page.locator('.scene-unlit').count(),1)
+      await actor.click()
+      assert.equal(await page.locator('.scene-unlit').count(),0)
+    } else if (index === 1) {
+      await actor.and(page.locator(":enabled")).waitFor()
+      await actor.focus()
+      await page.keyboard.press('Enter')
+    } else await actor.click()
     if (interludes.has(index)) {
       await button(interludes.get(index)).click()
       await button('Next').click()
@@ -115,7 +157,7 @@ try {
   await heading('Explore the woods').waitFor()
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true)
   assert.deepEqual(problems,[])
-  console.log('Desktop and phone layouts, full story, strict gating, bedtime, studio, offline reload, long-press PIN and home quest passed.')
+  console.log('Desktop and phone layouts, character movement, touch drag, lantern, full story, strict gating, bedtime, studio, offline reload, long-press PIN and home quest passed.')
 } finally {
   await browser.close()
 }

@@ -16,6 +16,7 @@ for (const scene of [...episode.scenes,...spy.rounds]) {
   narrator.add(unmark(scene.narration))
   narrator.add(scene.after)
   if (scene.dialogue) owly.add(scene.dialogue)
+  if (scene.interaction) owly.add(scene.interaction.prompt)
   const task = scene.task
   if (task.t === 'go') owly.add(task.label)
   else words.add(task.w)

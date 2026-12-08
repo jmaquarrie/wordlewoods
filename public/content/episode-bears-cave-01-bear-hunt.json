@@ -60,7 +60,15 @@
           "name": "sun"
         }
       ],
-      "dialogue": "The bear’s waiting for us. Shall we set off when the sun comes up?"
+      "dialogue": "The bear’s waiting for us. Shall we set off when the sun comes up?",
+      "interaction": {
+        "kind": "walk",
+        "actor": "child",
+        "label": "Tap the girl to go outside",
+        "prompt": "Tap the girl to go outside.",
+        "x": 78,
+        "y": 74
+      }
     },
     {
       "background": "#A8DA85",
@@ -101,7 +109,15 @@
           "size": 98,
           "name": "bug"
         }
-      ]
+      ],
+      "interaction": {
+        "kind": "walk",
+        "actor": "child",
+        "label": "Tap the girl to follow the path",
+        "prompt": "Tap the girl to keep walking.",
+        "x": 82,
+        "y": 71
+      }
     },
     {
       "background": "#A8DA85",
@@ -129,7 +145,15 @@
       },
       "after": "The dog dropped his stick at your feet. It looked as if he wanted to come along.",
       "title": "A friend for the walk",
-      "setting": "meadow"
+      "setting": "meadow",
+      "interaction": {
+        "kind": "walk",
+        "actor": "child",
+        "label": "Tap the girl to walk with the dog",
+        "prompt": "Tap the girl to keep walking.",
+        "x": 79,
+        "y": 70
+      }
     },
     {
       "background": "#7C8A6A",
@@ -156,7 +180,16 @@
       },
       "after": "You tiptoed through the entrance. The dog padded in behind you.",
       "title": "At the cave mouth",
-      "setting": "entrance"
+      "setting": "entrance",
+      "interaction": {
+        "kind": "drag",
+        "actor": "dog",
+        "label": "Move the dog into the cave",
+        "prompt": "Drag the dog to the cave, or tap him.",
+        "x": 80,
+        "y": 65,
+        "target": "Cave entrance"
+      }
     },
     {
       "background": "#15132A",
@@ -193,7 +226,13 @@
       "after": "The lantern lit up. Golden light spilled across the cave.",
       "title": "A light in the dark",
       "setting": "cave",
-      "dimBefore": true
+      "dimBefore": true,
+      "interaction": {
+        "kind": "tap",
+        "actor": "lamp",
+        "label": "Tap the lantern to light it",
+        "prompt": "Tap the lantern to light it."
+      }
     },
     {
       "background": "#F4C766",
@@ -262,7 +301,15 @@
           "size": 125,
           "name": "bat"
         }
-      ]
+      ],
+      "interaction": {
+        "kind": "walk",
+        "actor": "child",
+        "label": "Tap the girl to look for the bear",
+        "prompt": "Tap the girl to keep walking.",
+        "x": 63,
+        "y": 70
+      }
     },
     {
       "background": "#F4C766",
@@ -335,7 +382,15 @@
       },
       "after": "The bear took off his hat and gave you a bow. “I saved you a spot at the picnic.”",
       "title": "The bear with the funny hat",
-      "setting": "cave"
+      "setting": "cave",
+      "interaction": {
+        "kind": "walk",
+        "actor": "child",
+        "label": "Tap the girl to join the bear",
+        "prompt": "Tap the girl to keep walking.",
+        "x": 55,
+        "y": 69
+      }
     },
     {
       "background": "#F4C766",
@@ -378,7 +433,15 @@
       },
       "after": "You took the egg and sat down beside the bear. There was room for the dog, too.",
       "title": "A place at the picnic",
-      "setting": "cave"
+      "setting": "cave",
+      "interaction": {
+        "kind": "walk",
+        "actor": "child",
+        "label": "Tap the girl to sit by the bear",
+        "prompt": "Tap the girl to keep walking.",
+        "x": 53,
+        "y": 69
+      }
     },
     {
       "background": "#F4C766",
@@ -459,7 +522,15 @@
           "size": 72,
           "name": "bun"
         }
-      ]
+      ],
+      "interaction": {
+        "kind": "walk",
+        "actor": "child",
+        "label": "Tap the girl to leave the cave",
+        "prompt": "Tap the girl to keep walking.",
+        "x": 84,
+        "y": 67
+      }
     },
     {
       "background": "#A8DA85",
@@ -499,7 +570,15 @@
       },
       "after": "The bear gave you a big hug. “Come back soon,” he said.",
       "title": "See you soon, bear",
-      "setting": "river"
+      "setting": "river",
+      "interaction": {
+        "kind": "walk",
+        "actor": "child",
+        "label": "Tap the girl to walk to the bridge",
+        "prompt": "Tap the girl to keep walking.",
+        "x": 77,
+        "y": 70
+      }
     },
     {
       "background": "#7DB2E0",
@@ -526,7 +605,15 @@
       },
       "after": "",
       "title": "A sound under the bridge",
-      "setting": "river"
+      "setting": "river",
+      "interaction": {
+        "kind": "walk",
+        "actor": "child",
+        "label": "Tap the girl to cross the bridge",
+        "prompt": "Tap the girl to cross the bridge.",
+        "x": 81,
+        "y": 58
+      }
     }
   ],
   "storybook": "You met a [bug] and a [dog] on the way to the picnic. You [lit] a lantern inside the cave. The bear wore a funny [hat]. You shared an [egg] and a [bun]. At the bridge, the bear gave you a big [hug].",

@@ -81,9 +81,17 @@ test('the story uses complete bundled narration and Owly has a separate voice', 
     bundledVoice('narrator',sayable(scene.narration)),
     ...(scene.after ? [bundledVoice('narrator',scene.after)] : []),
     ...(scene.dialogue ? [bundledVoice('owly',scene.dialogue)] : []),
+    ...(scene.interaction ? [bundledVoice('owly',scene.interaction.prompt)] : []),
   ])
   assert.ok(lines.every(Boolean))
   for (const url of [narrator,owl,...lines]) {
     assert.ok((await readFile('public' + url)).length > 1024)
   }
+})
+
+test('an in-scene action must name a visible actor', async () => {
+  const content = JSON.parse(await readFile('public/content/episode-bears-cave-01-bear-hunt.json','utf8'))
+  assert.equal(episodeSchema.safeParse(content).success,true)
+  content.scenes[3].interaction.actor = 'missing'
+  assert.equal(episodeSchema.safeParse(content).success,false)
 })

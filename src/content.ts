@@ -21,14 +21,32 @@ const task = z.discriminatedUnion('t', [
     ctx.addIssue({ code: 'custom', message: 'Provide three distinct choices including the target.' })
   }
 })
+const actionCopy = {
+  actor: z.string().min(1).max(60),
+  label: z.string().min(1).max(100),
+  prompt: z.string().min(1).max(180),
+}
+const destination = { x: z.number().min(10).max(90), y: z.number().min(20).max(85) }
+const interaction = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('walk'), ...actionCopy, ...destination }),
+  z.object({ kind: z.literal('drag'), ...actionCopy, ...destination, target: z.string().min(1).max(70) }),
+  z.object({ kind: z.literal('tap'), ...actionCopy }),
+])
+export const actorId = (item:{art?:string;name?:string}) => item.name ?? item.art
 const scene = z.object({
   dimBefore: z.boolean().optional(), title: z.string().min(1).max(70).optional(), dialogue: z.string().min(1).max(220).optional(),
   setting: z.enum(['bedroom','meadow','cave','entrance','river']).optional(),
   background: colour, winBackground: colour.optional(),
   items: z.array(item).min(1).max(24), winItems: z.array(item).max(24).optional(),
-  narration: z.string().min(1).max(500), after: z.string().max(500), task,
+  narration: z.string().min(1).max(500), after: z.string().max(500), task, interaction: interaction.optional(),
 }).refine(({ task, items }) => task.t !== 'seek' || items.some(item => item.name === task.find && item.size > 0), {
   message: 'A seek scene must include its visible target.',
+}).refine(({interaction,task,items,winItems}) => {
+  if (!interaction) return true
+  const visible = task.t === 'go' || interaction.kind === 'tap' ? items : winItems ?? items
+  return visible.filter(item => actorId(item) === interaction.actor && item.size > 0).length === 1
+}, {
+  path:['interaction','actor'], message:'An in-scene action needs exactly one visible actor.',
 })
 export const places = [
   { id:'bears-cave', prefix:"The bear’s", key:'cave', emoji:'🐻', tint:'apricot', unlock:'' },
@@ -50,6 +68,7 @@ export type Episode = z.infer<typeof episodeSchema>
 export type Scene = z.infer<typeof scene>
 export type Item = z.infer<typeof item>
 export type Task = z.infer<typeof task>
+export type Interaction = z.infer<typeof interaction>
 
 export const emoji: Record<string, string> = {
   sun:'☀️', bus:'🚌', cup:'☕', bug:'🐛', pig:'🐷', hen:'🐔', dog:'🐶', in:'🚪',
