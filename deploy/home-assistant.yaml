@@ -1,0 +1,27 @@
+# Optional example. Replace the URL and notification service with your local ones.
+# Add the sensor and automation under the matching keys in Home Assistant.
+rest:
+  - resource: https://woods.home.example/content/quests.json
+    scan_interval: 86400
+    sensor:
+      - name: Wordle Woods Home Quest
+        unique_id: wordle_woods_home_quest
+        value_template: "{{ value_json.quests[now().weekday()] }}"
+        json_attributes:
+          - quests
+
+automation:
+  - alias: Wordle Woods daily home quest
+    triggers:
+      - trigger: time
+        at: "16:30:00"
+    actions:
+      - action: homeassistant.update_entity
+        target:
+          entity_id: sensor.wordle_woods_home_quest
+      - condition: template
+        value_template: "{{ states('sensor.wordle_woods_home_quest') not in ['unknown', 'unavailable'] }}"
+      - action: persistent_notification.create
+        data:
+          title: Wordle Woods
+          message: "{{ states('sensor.wordle_woods_home_quest') }}"

@@ -1,0 +1,18 @@
+[Unit]
+Description=Wordle Woods
+After=network.target
+
+[Service]
+User=wordle-woods
+Group=wordle-woods
+WorkingDirectory=/opt/wordle-woods
+ExecStart=/opt/wordle-woods/pocketbase serve --http=0.0.0.0:@PORT@ --dir=/var/lib/wordle-woods --hooksDir=/opt/wordle-woods/pb_hooks --hooksWatch=false --migrationsDir=/opt/wordle-woods/pb_migrations --publicDir=/opt/wordle-woods/dist --indexFallback=false
+Restart=on-failure
+RestartSec=3
+StateDirectory=wordle-woods
+StateDirectoryMode=0700
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

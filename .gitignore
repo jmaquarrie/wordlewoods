@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+pb_data/
+pb_hooks/episode-schema.cjs
+.playwright/
+test-results/

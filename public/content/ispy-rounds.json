@@ -1,0 +1,229 @@
+{
+  "note": "Play 3 random rounds per session.",
+  "rounds": [
+    {
+      "background": "#A8DA85",
+      "items": [
+        {
+          "emoji": "🌳",
+          "x": 14,
+          "y": 40,
+          "size": 90,
+          "name": "tree"
+        },
+        {
+          "emoji": "🌷",
+          "x": 40,
+          "y": 80,
+          "size": 40,
+          "name": "flower"
+        },
+        {
+          "emoji": "🐶",
+          "x": 70,
+          "y": 58,
+          "size": 84,
+          "name": "dog"
+        },
+        {
+          "emoji": "🧢",
+          "x": 70,
+          "y": 32,
+          "size": 44,
+          "name": "cap"
+        },
+        {
+          "emoji": "🐦",
+          "x": 88,
+          "y": 20,
+          "size": 36,
+          "name": "bird"
+        },
+        {
+          "emoji": "🪨",
+          "x": 30,
+          "y": 70,
+          "size": 50,
+          "name": "rock"
+        }
+      ],
+      "narration": "I spy… a dog! Can you find the dog?",
+      "task": {
+        "t": "seek",
+        "find": "dog",
+        "q": "What is the dog wearing on his head?",
+        "w": "cap",
+        "tl": "capnit"
+      },
+      "after": "A cap! A cool dog!"
+    },
+    {
+      "background": "#FFE3C7",
+      "items": [
+        {
+          "emoji": "🪟",
+          "x": 80,
+          "y": 24,
+          "size": 60,
+          "name": "window"
+        },
+        {
+          "emoji": "🍎",
+          "x": 20,
+          "y": 30,
+          "size": 44,
+          "name": "apple"
+        },
+        {
+          "emoji": "🐱",
+          "x": 44,
+          "y": 60,
+          "size": 84,
+          "name": "cat"
+        },
+        {
+          "emoji": "☕",
+          "x": 66,
+          "y": 72,
+          "size": 44,
+          "name": "cup"
+        },
+        {
+          "emoji": "🧸",
+          "x": 86,
+          "y": 72,
+          "size": 52,
+          "name": "teddy"
+        },
+        {
+          "emoji": "🕰️",
+          "x": 20,
+          "y": 72,
+          "size": 44,
+          "name": "clock"
+        }
+      ],
+      "narration": "I spy… a cat! Can you find the cat?",
+      "task": {
+        "t": "seek",
+        "find": "cat",
+        "q": "What is next to the cat? It has tea in it.",
+        "w": "cup",
+        "tl": "cupsat"
+      },
+      "after": "A cup of tea! Sip, sip!"
+    },
+    {
+      "background": "#D9D2F5",
+      "items": [
+        {
+          "emoji": "🛏️",
+          "x": 50,
+          "y": 62,
+          "size": 140,
+          "name": "bed"
+        },
+        {
+          "emoji": "🐛",
+          "x": 54,
+          "y": 46,
+          "size": 40,
+          "name": "bug"
+        },
+        {
+          "emoji": "🧸",
+          "x": 18,
+          "y": 70,
+          "size": 50,
+          "name": "teddy"
+        },
+        {
+          "emoji": "📚",
+          "x": 84,
+          "y": 74,
+          "size": 44,
+          "name": "books"
+        },
+        {
+          "emoji": "🌙",
+          "x": 84,
+          "y": 18,
+          "size": 40,
+          "name": "moon"
+        },
+        {
+          "emoji": "🧦",
+          "x": 22,
+          "y": 30,
+          "size": 40,
+          "name": "sock"
+        }
+      ],
+      "narration": "I spy… a bug! Can you find the bug?",
+      "task": {
+        "t": "seek",
+        "find": "bug",
+        "q": "The bug is on the… what?",
+        "w": "bed",
+        "tl": "bedpin"
+      },
+      "after": "On the bed! Night night, bug!"
+    },
+    {
+      "background": "#CFE8FF",
+      "items": [
+        {
+          "emoji": "🦊",
+          "x": 40,
+          "y": 58,
+          "size": 90,
+          "name": "fox"
+        },
+        {
+          "emoji": "🖊️",
+          "x": 62,
+          "y": 60,
+          "size": 44,
+          "name": "pen"
+        },
+        {
+          "emoji": "📝",
+          "x": 78,
+          "y": 74,
+          "size": 44,
+          "name": "paper"
+        },
+        {
+          "emoji": "☁️",
+          "x": 20,
+          "y": 20,
+          "size": 50,
+          "name": "cloud"
+        },
+        {
+          "emoji": "🌻",
+          "x": 88,
+          "y": 34,
+          "size": 46,
+          "name": "sunflower"
+        },
+        {
+          "emoji": "🐌",
+          "x": 14,
+          "y": 80,
+          "size": 36,
+          "name": "snail"
+        }
+      ],
+      "narration": "I spy… a fox! Can you find the fox?",
+      "task": {
+        "t": "seek",
+        "find": "fox",
+        "q": "What is the fox holding? He can draw with it.",
+        "w": "pen",
+        "tl": "penmud"
+      },
+      "after": "A pen! The fox draws a picture!"
+    }
+  ]
+}
